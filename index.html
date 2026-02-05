@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PerkMinder - Stop leaving money on the table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 20px 40px;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1a1a1a;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .logo-icon-p {
+            color: #f9a825;
+        }
+
+        .logo-icon-m {
+            color: #1a1a1a;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-text-perk {
+            color: #f9a825;
+        }
+
+        .logo-text-minder {
+            color: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+            background: linear-gradient(to bottom, #fff8e1 0%, #fff3c4 50%, #ffffff 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: #f9a825;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #f57c00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 168, 37, 0.3);
+        }
+
+        /* Value Prop Section */
+        .value-prop {
+            padding: 80px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* iOS Notification Bubble */
+        .notification-bubble {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px 30px;
+            margin: 0 auto 30px;
+            max-width: 1200px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            text-align: left;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .notification-app-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .notification-app-icon-p {
+            color: #f9a825;
+        }
+
+        .notification-app-icon-m {
+            color: #1a1a1a;
+        }
+
+        .notification-app-name {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .notification-time {
+            font-size: 20px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .notification-title {
+            font-size: 23px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .notification-body {
+            font-size: 23px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .value-prop p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .value-prop .tagline {
+            font-size: 18px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Hide these since content is in bubble now */
+        .value-prop > p {
+            display: none;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fff8e1 20%, #fff3c4 80%, #ffffff 100%);
+        }
+
+        .showcase-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .showcase-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            letter-spacing: -0.02em;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .screenshot-placeholder {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            aspect-ratio: 9/16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .footer-links {
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 16px;
+        }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .footer-note {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            /* Scale down notification bubble for mobile */
+            .notification-bubble {
+                padding: 20px 24px;
+                max-width: 100%;
+                border-radius: 18px;
+            }
+
+            .notification-app-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+                border-radius: 7px;
+            }
+
+            .notification-app-name {
+                font-size: 17px;
+            }
+
+            .notification-time {
+                font-size: 16px;
+            }
+
+            .notification-title {
+                font-size: 19px;
+                margin-bottom: 10px;
+            }
+
+            .notification-body {
+                font-size: 19px;
+            }
+
+            .value-prop p {
+                font-size: 18px;
+            }
+
+            .showcase-content h2 {
+                font-size: 36px;
+            }
+
+            .screenshot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><span class="logo-icon-p">P</span><span class="logo-icon-m">M</span></div>
+            <span class="logo-text"><span class="logo-text-perk">Perk</span><span class="logo-text-minder">Minder</span></span>
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stop leaving money on the table</h1>
+            <p>Your premium cards have hundreds in credits each year.<br>PerkMinder makes sure you never forget to use them.</p>
+            <a href="mailto:support@perkminder.com?subject=Beta%20Access%20Request" class="cta-button">Coming to iOS</a>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop">
+        <div class="notification-bubble">
+            <div class="notification-header">
+                <div class="notification-app-icon"><span class="notification-app-icon-p">P</span><span class="notification-app-icon-m">M</span></div>
+                <span class="notification-app-name">PerkMinder</span>
+                <span class="notification-time">now</span>
+            </div>
+            <div class="notification-title">Built for cardholders who want to maximize their benefits without the hassle.</div>
+            <div class="notification-body">Premium credit cards charge $300-800 in annual fees, but most cardholders forget to use their monthly credits. PerkMinder is your mobile benefits advisor - it reminds you before credits expire, tracks your progress, and gives you peace of mind that you're not wasting money.</div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase">
+        <div class="showcase-content">
+            <h2>See what you're getting from your cards</h2>
+            <div class="screenshot-grid">
+                <div class="screenshot-placeholder">
+                    Screenshot 1<br>Home Screen
+                </div>
+                <div class="screenshot-placeholder">
+                    Screenshot 2<br>Cards Tab
+                </div>
+                <div class="screenshot-placeholder">
+                    Screenshot 3<br>Card Detail
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="support.html">Support</a>
+        </div>
+        <p class="footer-note">&copy; 2026 PerkMinder. All rights reserved.</p>
+    </footer>
+</body>
+</html>

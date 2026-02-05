@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - PerkMinder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 20px 40px;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1a1a1a;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .logo-icon-p {
+            color: #f9a825;
+        }
+
+        .logo-icon-m {
+            color: #1a1a1a;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .logo-text-perk {
+            color: #f9a825;
+        }
+
+        .logo-text-minder {
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 140px 20px 80px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-size: 20px;
+            color: #444;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .email {
+            font-size: 24px;
+            color: #000;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .response-time {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #666;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .container {
+                padding: 120px 20px 60px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .email {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><span class="logo-icon-p">P</span><span class="logo-icon-m">M</span></div>
+            <span class="logo-text"><span class="logo-text-perk">Perk</span><span class="logo-text-minder">Minder</span></span>
+        </a>
+    </header>
+
+    <div class="container">
+        <h1>Support</h1>
+        <p>Need help with PerkMinder? We're here to assist.</p>
+
+        <div class="email">support@perkminder.com</div>
+        <p class="response-time">We typically respond within 24-48 hours.</p>
+
+        <a href="index.html" class="back-link">← Back to home</a>
+    </div>
+</body>
+</html>
